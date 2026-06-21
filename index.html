@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Kanishk & Roshitha 💖
+</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:
+'Trebuchet MS',
+sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#ffe4ef,
+#fff1f7,
+#fff8fc
+);
+
+color:#5d4452;
+
+overflow:hidden;
+
+}
+
+/* Screens */
+
+.screen{
+
+display:none;
+
+position:absolute;
+
+inset:0;
+
+justify-content:flex-start;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+padding:40px 25px;
+
+overflow-y:auto;
+
+overflow-x:hidden;
+
+}
+
+.active{
+display:flex;
+}
+
+.memories-screen{
+
+justify-content:flex-start;
+
+padding-top:50px;
+
+overflow-y:auto;
+
+overflow-x:hidden;
+
+gap:20px;
+
+}
+
+/* Titles */
+
+.title{
+
+font-size:3rem;
+
+margin-bottom:15px;
+
+color:#ff6fa8;
+
+text-shadow:
+0 0 10px #fff;
+
+}
+
+/* Buttons */
+
+.btn{
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff7fb0;
+
+color:white;
+
+font-size:1rem;
+
+font-weight:bold;
+
+cursor:pointer;
+
+margin-top:20px;
+
+transition:.3s;
+
+box-shadow:
+0 5px 15px
+rgba(255,127,176,.4);
+
+}
+
+.btn:hover{
+
+transform:
+scale(1.08);
+
+}
+
+/* Password */
+
+input{
+
+padding:12px;
+
+border:none;
+
+border-radius:15px;
+
+width:240px;
+
+font-size:1rem;
+
+text-align:center;
+
+}
+
+/* Floating Decorations */
+
+.float-item{
+
+position:fixed;
+
+pointer-events:none;
+
+z-index:999;
+
+font-size:30px;
+
+}
+
+/* Cat */
+
+.corner-cat{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+font-size:45px;
+
+z-index:999;
+
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+}
+
+/* Gift */
+
+.gift{
+
+width:180px;
+
+height:180px;
+
+position:relative;
+
+cursor:pointer;
+
+transform-style:
+preserve-3d;
+
+animation:
+floatGift 3s ease-in-out infinite;
+
+}
+
+@keyframes floatGift{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+.box{
+
+width:180px;
+
+height:130px;
+
+background:#ff7fb0;
+
+position:absolute;
+
+bottom:0;
+
+border-radius:12px;
+
+}
+
+.lid{
+
+width:190px;
+
+height:50px;
+
+background:#ff9fc4;
+
+position:absolute;
+
+top:15px;
+
+left:-5px;
+
+border-radius:12px;
+
+transform-origin:left center;
+
+transition:.8s;
+
+}
+
+.gift.open .lid{
+
+transform:
+rotate(-120deg);
+
+}
+
+.ribbonV{
+
+position:absolute;
+
+width:25px;
+
+height:180px;
+
+left:77px;
+
+background:#ffd700;
+
+}
+
+.ribbonH{
+
+position:absolute;
+
+height:25px;
+
+width:180px;
+
+top:75px;
+
+background:#ffd700;
+
+}
+
+/* Journey Cards */
+
+
+
+/* Reasons */
+
+.reason-card{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+max-width:700px;
+
+box-shadow:
+0 10px 30px
+rgba(0,0,0,.1);
+
+}
+
+.memory{
+
+background:white;
+
+color:#5d4452;
+
+padding:25px;
+
+margin:15px;
+
+border-radius:25px;
+
+width:min(500px,90vw);
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.1);
+
+line-height:1.8;
+
+}
+
+/* Letter */
+
+#letter{
+
+max-width:850px;
+
+line-height:2;
+
+white-space:pre-wrap;
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+overflow:auto;
+
+max-height:70vh;
+
+box-shadow:
+0 10px 25px
+rgba(0,0,0,.1);
+
+}
+
+/* Envelope */
+
+.envelope{
+
+font-size:120px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.envelope:hover{
+
+transform:
+scale(1.1);
+
+}
+
+/* Forever */
+
+.forever{
+
+font-size:4rem;
+
+color:#ff6fa8;
+
+text-shadow:
+0 0 20px white;
+
+}
+
+video{
+
+max-width:90vw;
+
+max-height:60vh;
+
+border-radius:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="corner-cat">
+🐱
+</div>
+
+<!-- FLOATING DECORATIONS -->
+
+<script>
+
+const decorations = [
+
+"🌸",
+"🌸",
+"🌸",
+"🐱",
+"🧸",
+"💌",
+"🎀",
+"✨",
+"💖"
+
+];
+
+setInterval(()=>{
+
+let item =
+document.createElement("div");
+
+item.className =
+"float-item";
+
+item.innerHTML =
+decorations[
+Math.floor(
+Math.random()*decorations.length
+)
+];
+
+item.style.left =
+Math.random()*100+"vw";
+
+item.style.top =
+"100vh";
+
+document.body.appendChild(item);
+
+item.animate(
+
+[
+{
+transform:
+"translateY(0px) rotate(0deg)"
+},
+{
+transform:
+"translateY(-120vh) rotate(360deg)"
+}
+],
+
+{
+duration:12000
+}
+
+);
+
+setTimeout(()=>{
+
+item.remove();
+
+},12000);
+
+},700);
+
+
+
+function go(id){
+
+document
+.querySelectorAll('.screen')
+.forEach(s=>s.classList.remove('active'));
+
+document
+.getElementById('s'+id)
+.classList.add('active');
+
+if(id===10){
+
+typeLetter();
+
+}
+
+}
+
+
+
+function openGift(el,next){
+
+el.classList.add('open');
+
+setTimeout(()=>{
+
+go(next);
+
+},900);
+
+}
+
+
+
+function checkPass(){
+
+const pass =
+document.getElementById("password").value;
+
+if(pass==="14032026"){
+
+go(2);
+
+}
+else{
+
+alert(
+"Wrong Date ❤️"
+);
+
+}
+
+}
+
+</script>
+
+
+
+<!-- SCREEN 0 -->
+
+<div
+class="screen active"
+id="s0">
+
+<div style="font-size:90px">
+
+🐱🌸🧸
+
+</div>
+
+<h1 class="title">
+
+Kanishk & Roshitha
+
+</h1>
+
+<h2>
+
+Our Little Book Of Us 💖
+
+</h2>
+
+<br>
+
+<p
+style="
+max-width:650px;
+font-size:1.2rem;
+line-height:1.8;
+">
+
+Once upon a time...
+
+two hearts met,
+
+and a beautiful story began.
+
+💌
+
+</p>
+
+<button
+class="btn"
+onclick="go(1)">
+
+Open My Heart ❤️
+
+</button>
+
+</div>
+
+
+
+<!-- SCREEN 1 -->
+
+<div
+class="screen"
+id="s1">
+
+<div style="font-size:100px">
+
+🔐
+
+</div>
+
+<h1 class="title">
+
+Only Kanishk Can Open This Story
+
+</h1>
+
+<p>
+
+Enter Our Special Date ❤️
+
+</p>
+
+<br>
+
+<input
+id="password"
+placeholder="DDMMYYYY">
+
+<br>
+
+<button
+class="btn"
+onclick="checkPass()">
+
+Unlock 💖
+
+</button>
+
+</div>
+
+
+
+<!-- SCREEN 2 -->
+
+<div
+class="screen"
+id="s2">
+
+<div style="font-size:90px">
+
+🎬✨
+
+</div>
+
+<h1 class="title">
+
+A Story Starring
+
+</h1>
+
+<h2>
+
+Kanishk ❤️ Roshitha
+
+</h2>
+
+<br>
+
+<p>
+
+The most beautiful chapter
+of my life...❤️
+
+</p>
+
+<br>
+
+<button
+class="btn"
+onclick="go(3)">
+
+Start The Story 📖
+
+</button>
+
+</div>
+
+
+
+<!-- SCREEN 3 -->
+
+<div
+class="screen"
+id="s3">
+
+<h1 class="title">
+
+Heart Key Required
+
+</h1>
+
+<p>
+
+Tap the heart to unlock
+the first chapter ❤️
+
+</p>
+
+<br>
+
+<div
+
+style="
+font-size:120px;
+cursor:pointer;
+"
+
+onclick="go(4)">
+
+❤️
+
+</div>
+
+</div>
+
+
+
+<!-- SCREEN 4 -->
+
+<div
+class="screen"
+id="s4">
+
+<h1 class="title">
+
+🎁 Chapter One
+
+</h1>
+
+<br>
+
+<div
+class="gift"
+onclick="openGift(this,5)">
+
+<div class="lid"></div>
+
+<div class="box"></div>
+
+<div class="ribbonV"></div>
+
+<div class="ribbonH"></div>
+
+</div>
+
+<br>
+
+<p>
+
+Open The Beginning 💖
+
+</p>
+
+</div>
+
+
+
+<!-- SCREEN 5 -->
+
+<div
+class="screen memories-screen"
+id="s5">
+
+<h1 class="title">
+
+📖 Our Journey
+
+</h1>
+
+<div class="memory">
+
+❤️ 19 February 2026
+
+<br><br>
+
+The day our story began was the day my heart unknowingly found its home. What started as a simple connection became the most beautiful love I have ever known. Looking back, I realize that meeting you was the beginning of my forever.
+
+
+🌸🐱💖
+
+</div>
+
+<div class="memory">
+
+❤️ 12-03-2026
+
+<br><br>
+
+Among all the days in my life, this one holds a special place in my heart. It was the day you became more than just someone I loved—it was the day we promised our hearts to each other and began writing our story as one. Since then, every day has felt a little brighter because I get to call you mine.
+
+🧸✨
+
+</div>
+
+<div class="memory">
+
+❤️ 14-03-2026
+
+<br><br>
+
+I said "yes" to your proposal, but what touched my heart most was that you had already said "yes" to all of me. You accepted my past, embraced my story, and loved me without conditions. That day became the beginning of our forever. ❤️
+
+
+🎀💌
+
+</div>
+
+<div class="memory">
+
+❤️ 18-03-2026
+
+<br><br>
+
+Our first train journey together wasn't just a trip—it was a memory in motion. Every moment, every conversation, and every smile made the journey unforgettable. Looking back, it was one of the many beautiful chapters in our story. ❤️
+
+
+🧸✨
+
+</div>
+
+<div class="memory">
+
+❤️ 27-03-2026
+
+<br><br>
+
+Behind every photo was a heartbeat, a smile, and a memory shared with you. Our first photoshoot wasn't about perfect poses—it was about capturing the happiness of being together. Every picture became a reminder of a love I want to cherish forever.
+
+
+🧸✨
+
+</div>
+
+<div class="memory">
+
+❤️ 28-03-2026
+
+<br><br>
+
+A collection of random moments, but one thing wasn't random—you looking absolutely adorable in that formal blazer. Every photo is a reminder of how effortlessly you make my heart happy. ❤️
+
+
+🧸✨
+
+</div>
+
+<div class="memory">
+
+❤️ 10-04-2026
+
+<br><br>
+
+Who knew random video calls could create such precious memories? Between your funny poses, cute expressions, and endless attempts to make me laugh, every screenshot became a little reminder of how much joy you bring into my life. ❤️
+
+
+🧸✨
+
+</div>
+
+<div class="memory">
+
+❤️ 03-05-2026
+
+<br><br>
+
+I still smile when I think about our first outing together. From the conversations we shared to the little moments that only we understand, everything felt so natural and beautiful. That day wasn't just our first outing—it was the beginning of countless memories that I hope to keep making with you forever. ❤️
+
+
+🧸✨
+
+</div>
+
+<button
+class="btn"
+onclick="go(6)">
+
+Continue ❤️
+
+</button>
+
+</div>
+
+<!-- SCREEN 6 -->
+
+<div
+class="screen"
+id="s6">
+
+<h1 class="title">
+
+🎁 Chapter Two
+
+</h1>
+
+<br>
+
+<div
+class="gift"
+onclick="openGift(this,7)">
+
+<div class="lid"></div>
+
+<div class="box"></div>
+
+<div class="ribbonV"></div>
+
+<div class="ribbonH"></div>
+
+</div>
+
+<br>
+
+<p>
+
+Open Why I Love You ❤️
+
+</p>
+
+</div>
+
+
+
+<!-- SCREEN 7 -->
+
+<div
+class="screen"
+id="s7">
+
+<div style="font-size:70px">
+
+🐱💖🌸
+
+</div>
+
+<h1 class="title">
+
+Reasons Why I Adore You
+
+</h1>
+
+<div class="reason-card">
+
+<p id="reason">
+
+Click Below ❤️
+
+</p>
+
+</div>
+
+<br>
+
+<button
+class="btn"
+onclick="showReason()">
+
+Show A Reason 💌
+
+</button>
+
+<br>
+
+<button
+class="btn"
+onclick="go(8)">
+
+Continue ❤️
+
+</button>
+
+</div>
+
+
+
+<script>
+
+const reasons=[
+
+"Because your smile makes my day better.",
+"Because you understand me even when I don't say anything.",
+"Because you make me feel loved and valued.",
+"Because every moment with you feels special.",
+"Because you always know how to make me laugh.",
+"Because you believe in me when I doubt myself.",
+"Because your happiness means so much to me.",
+"Because you make ordinary days unforgettable.",
+"Because your voice brings me comfort.",
+"Because your hugs feel like home.",
+"Because you accept me for who I am.",
+"Because you inspire me to become a better person.",
+"Because you care about the little things.",
+"Because you never stop supporting me.",
+"Because you make life more beautiful.",
+"Because you are my favorite person to talk to.",
+"Because every memory with you is precious.",
+"Because you make me feel safe.",
+"Because you always brighten my mood.",
+"Because your kindness touches everyone around you.",
+"Because I can be completely myself with you.",
+"Because you make my heart feel at peace.",
+"Because you encourage me to chase my dreams.",
+"Because your laughter is my favorite sound.",
+"Because you make even difficult days easier.",
+"Because your love gives me strength.",
+"Because you are always there when I need you.",
+"Because you make me feel understood.",
+"Because your presence alone makes me happy.",
+"Because you are my best friend and my love.",
+"Because you remember the small details about me.",
+"Because you never fail to make me smile.",
+"Because your heart is beautiful.",
+"Because you bring out the best in me.",
+"Because you make every adventure more exciting.",
+"Because I love the way you care for others.",
+"Because you always know the right thing to say.",
+"Because you make me feel appreciated.",
+"Because you are patient with me.",
+"Because every day with you is a gift.",
+"Because you make me excited for the future.",
+"Because you make simple moments magical.",
+"Because you are my comfort during tough times.",
+"Because you trust me.",
+"Because you respect me.",
+"Because you make me feel lucky.",
+"Because your love feels genuine and pure.",
+"Because you make my world brighter.",
+"Because you never stop amazing me.",
+"Because among all the people in the world, my heart chose you.",
+"Because meeting you was my favorite coincidence.",
+"Because you are the first person I want to tell good news to.",
+"Because you are the last person I think about before sleeping.",
+"Because every love song reminds me of you.",
+"Because you make forever feel too short.",
+"Because your smile is my favorite view.",
+"Because I find a reason to love you more every day.",
+"Because you make my life complete in ways I never expected.",
+"Because you turned my ordinary life into something extraordinary."
+
+];
+
+function showReason(){
+
+document.getElementById("reason")
+.innerHTML=
+
+reasons[
+Math.floor(
+Math.random()*reasons.length
+)
+];
+
+}
+
+</script>
+
+
+
+<!-- SCREEN 8 -->
+
+<div
+class="screen"
+id="s8">
+
+<div style="font-size:80px">
+
+🐱💖
+
+</div>
+
+<h1 class="title">
+
+123 Days Together
+
+</h1>
+
+<p
+style="
+font-size:1.3rem;
+line-height:2;
+">
+
+123 days of
+
+laughter that made my heart lighter,
+
+comfort that felt like home,
+
+late-night talks that turned into my favorite part of the day,
+
+countless memories that I replay over and over,
+
+love that grew deeper with every sunrise and every goodnight,
+
+trust that was built through honesty,
+
+patience through my difficult moments,
+
+understanding without needing too many words,
+
+healing from wounds I thought would stay forever,
+
+and acceptance that touched parts of my soul I never thought anyone would understand.
+
+123 days of being loved by someone who knows my story, my fears, my scars, and my past, yet chooses me every single day without hesitation.
+
+You walked into my life and somehow turned my insecurities into confidence, my doubts into hope, and my fears into peace. You made me realize that real love isn't about finding someone perfect—it's about finding someone who sees every imperfect piece of you and still holds your hand a little tighter.
+
+In these 123 days, you became more than the person I love. You became my comfort after a long day, my smile during difficult moments, my safe place when my thoughts became too loud, and the home my heart never knew it was searching for.
+
+If someone asked me what these 123 days mean to me, I would say they are 123 days of feeling genuinely loved, deeply understood, and completely accepted.
+
+And if these 123 days have been this beautiful, I cannot wait to spend every tomorrow, every dream, every adventure, and every chapter that follows with you.
+
+Because loving you has been one of the most beautiful things that has ever happened to me. ❤️🌸
+
+</p>
+
+<br>
+
+<button
+class="btn"
+onclick="go(9)">
+
+Open My Heart 💌
+
+</button>
+
+</div>
+
+
+
+<!-- SCREEN 9 -->
+
+<div
+class="screen"
+id="s9">
+
+<div class="envelope"
+
+onclick="go(10)">
+
+💌
+
+</div>
+
+<h2>
+
+A Letter Straight
+From My Heart
+
+</h2>
+
+<p>
+
+Click The Envelope
+
+</p>
+
+</div>
+
+
+
+<!-- SCREEN 10 -->
+
+<div
+class="screen"
+id="s10">
+
+<h1 class="title">
+
+My Love ❤️
+
+</h1>
+
+<div id="letter">
+
+</div>
+
+<br>
+
+<button
+class="btn"
+onclick="go(11)">
+
+Video Surprise 🎥
+
+</button>
+
+</div>
+
+
+
+<script>
+
+let typed=false;
+
+function typeLetter(){
+
+if(typed)return;
+
+typed=true;
+
+const text=`
+
+My Love,
+
+There are so many things I want to say to you, yet somehow words never feel enough when it comes to what you mean to me.
+
+Before you came into my life, I carried parts of my past that I was afraid to show anyone.
+
+And then there was you.
+
+You listened to my story without judgment.
+
+You saw every scar, every fear, every hidden part of me.
+
+Yet instead of walking away, you stayed.
+
+You accepted me completely.
+
+You gave me peace.
+
+Peace in knowing I don't have to hide.
+
+Peace in knowing I don't have to pretend.
+
+Peace in knowing that I am loved for who I truly am.
+
+Thank you for loving me.
+
+Thank you for believing in me.
+
+Thank you for making me feel worthy of forever.
+
+You are my safe place.
+
+My comfort.
+
+My strength.
+
+My home.
+
+And if I had to choose again,
+
+in every lifetime,
+
+I would still choose you.
+
+Always.
+
+Forever.
+
+With all my heart.
+
+❤️ Roshitha
+
+`;
+
+let i=0;
+
+const target=
+document.getElementById("letter");
+
+const timer=setInterval(()=>{
+
+target.innerHTML+=
+text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(timer);
+
+}
+
+},20);
+
+}
+
+</script>
+
+<!-- SCREEN 11 -->
+
+<div
+class="screen"
+id="s11">
+
+<h1 class="title">
+
+🎥 A Little Surprise
+
+</h1>
+
+<p>
+
+Place your video as:
+
+video.mp4
+
+beside index.html
+
+❤️
+
+</p>
+
+<br>
+
+<video controls width="100%">
+
+<source
+src="videos/Special.mp4"
+type="video/mp4">
+
+</video>
+
+<br>
+
+<button
+class="btn"
+onclick="go(12)">
+
+Open Final Gift 🎁
+
+</button>
+
+</div>
+
+
+
+<!-- SCREEN 12 -->
+
+<div
+class="screen"
+id="s12">
+
+<h1 class="title">
+
+🎁 Final Gift
+
+</h1>
+
+<br>
+
+<div
+class="gift"
+onclick="finalGift(this)">
+
+<div class="lid"></div>
+
+<div class="box"></div>
+
+<div class="ribbonV"></div>
+
+<div class="ribbonH"></div>
+
+</div>
+
+<br>
+
+<p>
+
+Open Carefully ❤️
+
+</p>
+
+</div>
+
+
+
+<!-- SCREEN 13 -->
+
+<div
+class="screen"
+id="s13">
+
+<div
+class="forever">
+
+Kanishk ❤️ Roshitha
+
+</div>
+
+<br>
+
+<h2>
+
+Forever & Always
+
+</h2>
+
+<br>
+
+<p
+style="
+font-size:1.3rem;
+max-width:800px;
+line-height:2;
+">
+
+In a world filled with countless souls, somehow my heart found its way to yours.
+
+Not because you were perfect, but because you saw every imperfect part of me—the chapters I was proud of, the chapters I tried to hide, the wounds I was still healing from—and you stayed. You looked beyond my past, beyond my fears, beyond the walls I had built around my heart, and loved me in a way I never thought possible.
+
+You chose me when I was still learning how to choose myself.
+
+And if life gave me a thousand chances, a thousand lifetimes, and a thousand different paths to walk, I would still search for you in every one of them.
+
+I would still choose your hand to hold,
+your voice to comfort me,
+your heart to call home,
+and your love to spend forever in.
+
+Every.
+Single.
+Time. ❤️
+
+
+🌸🐱🧸💌✨
+
+</p>
+
+<br>
+
+<div
+style="
+font-size:70px;
+">
+
+❤️ ❤️ ❤️
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function finalGift(el){
+
+el.classList.add("open");
+
+explodeLove();
+
+setTimeout(()=>{
+
+go(13);
+
+},2500);
+
+}
+
+
+
+function explodeLove(){
+
+const items=[
+
+"❤️",
+"💖",
+"💘",
+"💝",
+"🌸",
+"🐱",
+"🧸",
+"💌",
+"🎀",
+"✨"
+
+];
+
+for(let i=0;i<350;i++){
+
+let particle=
+document.createElement("div");
+
+particle.className=
+"float-item";
+
+particle.innerHTML=
+items[
+Math.floor(
+Math.random()*items.length
+)
+];
+
+particle.style.left=
+Math.random()*100+"vw";
+
+particle.style.top=
+Math.random()*100+"vh";
+
+particle.style.fontSize=
+(20+Math.random()*30)+"px";
+
+document.body.appendChild(
+particle
+);
+
+particle.animate(
+
+[
+{
+transform:
+"translate(0,0) scale(1)"
+},
+{
+transform:
+"translate("
++(Math.random()*800-400)+"px,"
++(Math.random()*800-400)+"px)"
++" scale(2)"
+}
+],
+
+{
+duration:3000
+}
+
+);
+
+setTimeout(()=>{
+
+particle.remove();
+
+},3000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
